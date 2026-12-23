@@ -1,0 +1,11 @@
+---
+// Real client phone: shown as «+38 068 311 15 04», dialled as tel:+380683111504.
+interface Props { n: 1 | 2; class?: string; }
+const { n, class: cls } = Astro.props;
+const phones = {
+  1: { tel: "+380683111504", text: "+38 068 311 15 04" },
+  2: { tel: "+380676766199", text: "+38 067 676 61 99" },
+};
+const p = phones[n];
+---
+<a class:list={["phone", cls]} href={`tel:${p.tel}`} data-ev="phone_click">{p.text}</a>

@@ -1,0 +1,30 @@
+---
+// Client image from public/img (built by scripts/images.mjs): WebP srcset, intrinsic width/height, lazy by default.
+import images from "../data/images.json";
+
+interface Props {
+  name: keyof typeof images;
+  alt: string;
+  sizes?: string;
+  eager?: boolean;
+  class?: string;
+}
+const { name, alt, sizes = "100vw", eager = false, class: cls } = Astro.props;
+const B = import.meta.env.BASE_URL;
+const meta = images[name];
+const widths: number[] = meta.widths;
+const largest = widths[widths.length - 1];
+const srcset = widths.map((w) => `${B}img/${name}-${w}.webp ${w}w`).join(", ");
+const height = Math.round((meta.h * largest) / meta.w);
+---
+<img
+  class={cls}
+  src={`${B}img/${name}-${widths.length > 1 ? widths[1] : largest}.webp`}
+  srcset={srcset}
+  sizes={sizes}
+  width={largest}
+  height={height}
+  alt={alt}
+  loading={eager ? "eager" : "lazy"}
+  decoding="async"
+/>

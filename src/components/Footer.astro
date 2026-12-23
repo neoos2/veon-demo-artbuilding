@@ -1,0 +1,30 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Phone from "./Phone.astro";
+const B = import.meta.env.BASE_URL;
+---
+<footer class="ftr">
+  <div class="container ftr__in">
+    <a class="ftr__logo" href="#top" aria-label="ART BUILDING — на початок сторінки">
+      <img src={B + "img/logo-364.webp"} width="364" height="221" alt="ART BUILDING" />
+    </a>
+    <ul class="ftr__nav" aria-label="Розділи сторінки">
+      <li><a href="#layers">Комплектації</a></li>
+      <li><a href="#projects">Проєкти</a></li>
+      <li><a href="#built">Зведено</a></li>
+      <li><a href="#business">Для бізнесу</a></li>
+    </ul>
+    <div class="ftr__contact">
+      <p><span class="lbl">Тел.:</span> <Phone n={1} /></p>
+      <p><span class="lbl">Тел.:</span> <Phone n={2} /></p>
+    </div>
+    <div class="ftr__legal">
+      <p>© ART BUILDING</p>
+      <FutureLink>Політика конфіденційності</FutureLink>
+    </div>
+  </div>
+</footer>
+<nav class="mbar" aria-label="Швидкий зв'язок">
+  <a class="mbar__call" href="tel:+380683111504" data-ev="phone_click">Зателефонувати</a>
+  <a class="mbar__tg" href="https://t.me/artbuilding_lviv_leads_bot" data-ev="telegram_click">Telegram</a>
+</nav>

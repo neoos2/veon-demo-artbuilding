@@ -1,0 +1,337 @@
+---
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import Header from "../components/Header.astro";
+import Img from "../components/Img.astro";
+import FutureLink from "../components/FutureLink.astro";
+import Phone from "../components/Phone.astro";
+import Footer from "../components/Footer.astro";
+import { layers, projects, built, money } from "../data/content";
+const B = import.meta.env.BASE_URL;
+
+const title = "Будівництво будинку під ключ у Львові — від 380 $/м² | ART BUILDING";
+const description = "Будинок під ключ у Львові та області: комплектації 380, 520 і 600 $/м² з роботами й матеріалами. Ціна фіксується в договорі, коробка до 3 місяців.";
+
+const ld = {
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  name: "ART BUILDING",
+  telephone: ["+380683111504", "+380676766199"],
+  email: "artbuildinglviv@gmail.com",
+  address: { "@type": "PostalAddress", streetAddress: "вул. Володимира Великого, 4", addressLocality: "Львів", postalCode: "79031", addressCountry: "UA" },
+  areaServed: "Львів і область",
+  openingHoursSpecification: [
+    { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "09:00", closes: "19:00" },
+    { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "09:00", closes: "15:00" },
+  ],
+  sameAs: [
+    "https://www.instagram.com/art_building_lviv/",
+    "https://www.facebook.com/artbuilding78/",
+    "https://www.youtube.com/@artbuildinglviv",
+  ],
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Комплектації будинку під ключ",
+    itemListElement: layers.map((l) => ({
+      "@type": "Offer",
+      name: `Комплектація «${l.name}»`,
+      description: l.short,
+      priceSpecification: { "@type": "UnitPriceSpecification", price: l.rate, priceCurrency: "USD", unitText: "м²" },
+    })),
+  },
+};
+---
+<Base lang="uk" title={title} description={description} rec="B-R-004, SE-R001, SE-R002, SE-R003, SE-R008, GA-R001, MA-R001, W-R01, W-R11, W-R12">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <Header slot="header" />
+
+  <!-- 1. hero -->
+  <Section id="hero" class="hero" label="Будинок під ключ">
+    <div class="container hero__top">
+      <h1 class="hero__h1">Будинок під ключ у Львові та області — від 380 $/м², ціна фіксується в договорі</h1>
+      <p class="hero__lead">Під ключ — до стану під внутрішнє оздоблення. Робота і матеріали входять у ціну.</p>
+      <div class="hero__act">
+        <a class="btn btn--gold" href="tel:+380683111504" data-ev="phone_click">Зателефонувати</a>
+        <a class="arrow-link" href="#projects">Обрати проєкт <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <div class="container">
+      <ol class="scale" data-rec="B-R-001, GA-R003, MA-R003, W-R02" aria-label="Комплектації: ціна за квадратний метр">
+        {layers.map((l, i) => (
+          <li class={`scale__row scale__row--${i + 1}`} style={`--w: var(--layer-${i + 1}); --i: ${i}`}>
+            <span class="scale__bar" aria-hidden="true"></span>
+            <span class="scale__name">{l.name}</span>
+            <span class="scale__what">{l.short}</span>
+            <span class="scale__price"><span class="num" data-v={l.rate} role="img" aria-label={`${l.rate} $ за м²`}></span><span class="scale__unit" aria-hidden="true">$/м²</span></span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </Section>
+
+  <figure class="container hero__viz">
+    <Img name="hero" alt="Одноповерховий будинок із пласким дахом увечері, підсвічена тераса серед сосен" sizes="(min-width: 1328px) 1280px, calc(100vw - 48px)" eager />
+    <figcaption class="cap">візуалізація проєкту</figcaption>
+  </figure>
+
+  <!-- 2. layers -->
+  <Section id="layers" class="layers" rec="B-R-001" label="Що входить у комплектації">
+    <div class="container">
+      <header class="sec-head">
+        <h2>Що входить у кожну комплектацію</h2>
+        <p>Будинок збирається шарами: коробка, тепловий контур, фасад. Кожен шар додає до попереднього, робота і матеріали входять у ціну.</p>
+      </header>
+      <div class="layers__list">
+        {layers.map((l, i) => (
+          <article class={`layer layer--${i + 1}`} style={`--w: var(--layer-${i + 1})`}>
+            <div class="layer__band">
+              <h3 class="layer__name">{l.name}<span class="layer__sub">{l.title}</span></h3>
+              <p class="layer__price">{l.rate}<span> $/м²</span></p>
+            </div>
+            <div class="layer__body">
+              <div>
+                <p class="layer__adds">{l.adds}</p>
+                <ul class="ticks">
+                  {l.items.map((it) => <li>{it}</li>)}
+                </ul>
+              </div>
+              <figure class="layer__fig">
+                <Img name={l.img} alt={l.alt} sizes="(min-width: 1024px) 360px, (min-width: 768px) 40vw, calc(100vw - 48px)" />
+                <figcaption class="cap">{l.cap}</figcaption>
+              </figure>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div class="layers__note">
+        <p><strong>Не входить:</strong> штукатурка та електрика — рахуються окремо.</p>
+        <p><strong>Входять:</strong> каналізація в межах плями забудови і чорнова стяжка.</p>
+      </div>
+      <p class="more"><FutureLink>Комплектації детально</FutureLink></p>
+    </div>
+  </Section>
+
+  <!-- 3. formula -->
+  <Section id="formula" class="formula dark" rec="B-R-003, W-R05" label="Розрахунок вартості">
+    <div class="container formula__grid">
+      <div class="formula__main">
+        <h2>Площа × комплектація</h2>
+        <p class="formula__ex">Приклад із розрахунку компанії: будинок десять на десять метрів, коробка з матеріалами і роботою.</p>
+        <p class="eq" aria-hidden="true">
+          <span class="eq__n" data-v="100" data-eq="area"></span><span class="eq__u">м²</span>
+          <span class="eq__op">×</span>
+          <span class="eq__n" data-v="380" data-eq="rate"></span><span class="eq__u">$/м²</span>
+          <span class="eq__res"><span class="eq__op">=</span>
+          <span class="eq__n eq__sum" data-v="38 000" data-eq="sum"></span><span class="eq__u">$</span></span>
+        </p>
+        <p class="visually-hidden" aria-live="polite" data-eq="live">Площа 100 м², комплектація «Базовий»: орієнтовно 38 000 $.</p>
+        <div class="ruler" aria-hidden="true"><span class="ruler__fill" data-eq="ruler"></span></div>
+        <div class="calc" data-calc>
+          <fieldset class="seg">
+            <legend>Комплектація</legend>
+            {layers.map((l, i) => (
+              <label class="seg__opt">
+                <input type="radio" name="layer" value={l.rate} data-name={l.name} checked={i === 0} />
+                <span>{l.name}</span>
+              </label>
+            ))}
+          </fieldset>
+          <div class="area">
+            <label for="area-range">Площа будинку, м²</label>
+            <div class="area__row">
+              <input id="area-range" type="range" min="60" max="300" step="1" value="100" />
+              <input id="area-num" type="number" min="60" max="300" step="1" value="100" inputmode="numeric" aria-label="Площа будинку, м², числом" />
+            </div>
+          </div>
+        </div>
+        <p class="formula__cap">Розрахунок орієнтовно; ціна проєкту — у його картці. Точна сума фіксується в договорі.</p>
+      </div>
+      <div class="formula__side">
+        <ul class="terms">
+          <li>Ціна фіксується в договорі.</li>
+          <li>Оплата поетапна.</li>
+          <li>Коробка будинку — до трьох місяців.</li>
+          <li>Гарантія на виконані роботи — один рік, умови фіксуються в договорі.</li>
+        </ul>
+        <div class="formula__act">
+          <a class="btn btn--gold" href="https://t.me/artbuilding_lviv_leads_bot" data-ev="telegram_click">Написати в Telegram</a>
+          <a class="btn btn--line" href="tel:+380683111504" data-ev="phone_click">Зателефонувати</a>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 4. projects -->
+  <Section id="projects" class="projects" rec="B-R-001, W-R03" label="Готові проєкти">
+    <div class="container">
+      <header class="sec-head">
+        <h2>Готові проєкти</h2>
+        <p>Сім проєктів із фіксованою вартістю будівництва. Адаптація планування готового проєкту — безкоштовно.</p>
+      </header>
+      <div class="pj" data-pj>
+        {projects.map((p, i) => (
+          <>
+            <h3 class="pj__head" style={`grid-row: ${i + 1}`}>
+              <button class="pj__btn" type="button" id={`pj-b-${p.id}`} aria-controls={`pj-p-${p.id}`} aria-expanded={i === 0 ? "true" : "false"} aria-label={`${p.name}, ${p.area} м², ${p.base ? "від " + money(p.base) + " $" : "ціна за телефоном"}`}>
+                <span class="pj__name">{p.name}</span>
+                <span class="pj__area" aria-hidden="true"><span class="num" data-v={p.area}></span> м²</span>
+                <span class="pj__from" aria-hidden="true">{p.base ? <>від <span class="num" data-v={money(p.base)}></span> $</> : "за телефоном"}</span>
+                <span class="pj__chev" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class={`pj__panel${i === 0 ? " is-open" : ""}`} id={`pj-p-${p.id}`} role="region" aria-labelledby={`pj-b-${p.id}`}>
+              <div class="pj__clip">
+                <div class="pj__inner">
+                  <div class="pj__title" aria-hidden="true"><p>{p.name}</p><p class="pj__sub">Площа <span class="num" data-v={p.area}></span> м²</p></div>
+                  {p.img ? (
+                    <figure class="pj__fig">
+                      <Img name={p.img} alt={`${p.name}: ${p.alt}`} sizes="(min-width: 1024px) 700px, calc(100vw - 48px)" />
+                      <figcaption class="cap">візуалізація проєкту</figcaption>
+                    </figure>
+                  ) : (
+                    <p class="pj__noimg">Візуалізації і планування цього проєкту — у його картці.</p>
+                  )}
+                  {p.prices.length ? (
+                    <ul class="ticks3">
+                      {p.prices.map((pr) => (
+                        <li style={`--w: ${(pr.v / p.max).toFixed(3)}`} class={`t--${pr.k}`}>
+                          <span class="ticks3__bar" aria-hidden="true"></span>
+                          <span class="ticks3__name">{pr.label}</span>
+                          <span class="ticks3__v"><span class="num" data-v={money(pr.v)} role="img" aria-label={`${money(pr.v)} $`}></span> $</span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p class="pj__ask">Ціну цього проєкту уточнюйте за телефоном: <Phone n={1} /></p>
+                  )}
+                  {p.note && <p class="pj__note">{p.note}</p>}
+                  <p class="pj__more"><FutureLink>Сторінка проєкту</FutureLink></p>
+                </div>
+              </div>
+            </div>
+          </>
+        ))}
+      </div>
+      <div class="pj__foot">
+        <p>Адаптація планування — безкоштовно.</p>
+        <FutureLink>Усі проєкти</FutureLink>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 5. built -->
+  <Section id="built" class="built" rec="W-R06" label="Зведені об'єкти">
+    <div class="container">
+      <header class="sec-head">
+        <h2>Зведено</h2>
+        <p>Реальні фото будинків, які компанія вже звела у Львові та області.</p>
+      </header>
+      <div class="built__grid">
+        <div class="mosaic" data-reveal>
+          {built.photos.map((ph, i) => (
+            <figure class={`mosaic__item mosaic__item--${i + 1}`} style={`--d: ${i * 80}ms`}>
+              <Img name={ph.img} alt={ph.alt} sizes={i === 0 ? "(min-width: 1024px) 760px, calc(100vw - 48px)" : "(min-width: 1024px) 370px, 50vw"} />
+              <figcaption class="cap">зведено</figcaption>
+            </figure>
+          ))}
+        </div>
+        <div class="built__side">
+          <h3 class="built__h">Сім зведених об'єктів</h3>
+          <ol class="objects">
+            {built.objects.map((o) => (
+              <li><span class="objects__name">{o.name}</span>{o.where && <span class="objects__where">{o.where}</span>}</li>
+            ))}
+          </ol>
+          <p class="small">За даними компанії: досвід у будівництві приватних будинків і котеджів — більше 10 років.</p>
+          <p class="more"><FutureLink>Усі зведені об'єкти</FutureLink></p>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 6. design -->
+  <Section id="design" class="design dark" label="Проєктування">
+    <div class="container design__grid">
+      <div>
+        <h2>Свій проєкт будинку</h2>
+        <p class="design__lead">Якщо готовий проєкт не підходить — проєктуємо будинок під вашу ділянку.</p>
+        <ul class="ticks ticks--dark">
+          <li>Ескізний проєкт у подарунок при замовленні будівництва.</li>
+          <li>Безкоштовна адаптація планування готового проєкту.</li>
+          <li>Аналіз ділянки.</li>
+          <li>Супровід дозвільної документації.</li>
+          <li>Виїзд на ділянку — безкоштовно.</li>
+        </ul>
+        <div class="row-act">
+          <a class="btn btn--gold" href="tel:+380683111504" data-ev="phone_click">Зателефонувати</a>
+          <FutureLink>Проєктування детально</FutureLink>
+        </div>
+      </div>
+      <figure class="design__fig">
+        <Img name="plan" alt="Креслення планування поверху: кухня-вітальня, спальні, сходи" sizes="(min-width: 1024px) 620px, calc(100vw - 48px)" />
+        <figcaption class="cap">планування</figcaption>
+      </figure>
+    </div>
+  </Section>
+
+  <!-- 7. business -->
+  <Section id="business" class="business" label="Комерційне будівництво">
+    <div class="container business__grid">
+      <figure class="business__fig">
+        <Img name="frame" alt="Схема монолітного каркаса: колони, перекриття, сходи" sizes="(min-width: 1024px) 560px, calc(100vw - 48px)" />
+        <figcaption class="cap">схема монолітного каркаса</figcaption>
+      </figure>
+      <div>
+        <h2>Для бізнесу</h2>
+        <p>Комерційне і промислове будівництво — три технології:</p>
+        <ul class="tech">
+          <li><h3>Монолітно-каркасні будівлі</h3></li>
+          <li><h3>Муровані будівлі</h3></li>
+          <li><h3>Металокаркасні будівлі</h3></li>
+        </ul>
+        <p class="business__ex"><strong>Приклади:</strong> LUX WASH — мийка самообслуговування; PEUGEOT service — СТО; житловий комплекс HOUSE.</p>
+        <div class="row-act">
+          <a class="btn btn--dark" href="tel:+380683111504" data-ev="phone_click">Зателефонувати</a>
+          <a class="arrow-link" href="mailto:artbuildinglviv@gmail.com" data-ev="email_click">Написати на e-mail <span class="arrow" aria-hidden="true">→</span></a>
+          <FutureLink>Комерційне будівництво детально</FutureLink>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 8. contacts -->
+  <Section id="contacts" class="contacts dark" rec="B-R-003, SM-R009" label="Контакти">
+    <div class="container contacts__grid">
+      <div>
+        <h2>Контакти</h2>
+        <p class="contacts__lead">Будуємо у Львові та області. Телефонуйте або пишіть у Telegram.</p>
+        <div class="contacts__act">
+          <a class="btn btn--gold" href="tel:+380683111504" data-ev="phone_click">Зателефонувати</a>
+          <a class="btn btn--line" href="https://t.me/artbuilding_lviv_leads_bot" data-ev="telegram_click">Написати в Telegram</a>
+        </div>
+      </div>
+      <div class="contacts__data">
+        <address>
+          <p class="contacts__addr">вул. Володимира Великого, 4, Львів</p>
+          <p class="contacts__phone"><span class="lbl">Тел.:</span> <Phone n={1} /></p>
+          <p class="contacts__phone"><span class="lbl">Тел.:</span> <Phone n={2} /></p>
+          <p><a class="contacts__mail" href="mailto:artbuildinglviv@gmail.com" data-ev="email_click">artbuildinglviv@gmail.com</a></p>
+          <p><a class="arrow-link" href="https://t.me/artbuilding_lviv_leads_bot" data-ev="telegram_click">Написати в Telegram <span class="arrow" aria-hidden="true">→</span></a></p>
+        </address>
+        <dl class="hours">
+          <dt>Пн–пт</dt><dd>9:00–19:00</dd>
+          <dt>Сб</dt><dd>9:00–15:00</dd>
+          <dt>Нд</dt><dd>вихідний</dd>
+        </dl>
+        <ul class="socials" aria-label="Соцмережі">
+          <li><a href="https://www.instagram.com/art_building_lviv/">Instagram</a></li>
+          <li><a href="https://www.facebook.com/artbuilding78/">Facebook</a></li>
+          <li><a href="https://www.youtube.com/@artbuildinglviv">YouTube</a></li>
+        </ul>
+      </div>
+    </div>
+  </Section>
+
+  <Footer slot="footer" />
+</Base>
+<script src="../scripts/page.ts"></script>

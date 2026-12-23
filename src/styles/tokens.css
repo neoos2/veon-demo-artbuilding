@@ -1,0 +1,78 @@
+/* Hallmark · shape: one long page, index + open case · genre: modern-minimal · theme: custom · job: hire · idea: "Будинок і його ціна збираються шарами: коробка, контур, фасад" · vibe: "бетон, графіт, точні цифри, золото бренду"
+ * paper: #DADCD7 · accent: #D0B48F · display: Geologica · body: Golos Text · hero: H1 з ціною + Шкала шарів 380/520/600 на бетоні, підписана візуалізація нижче · nav: graphite sticky bar, logo + 5 anchors + call; phone: tel icon + menu + bottom call/Telegram bar · footer: graphite contacts plate, two phones, Telegram, e-mail, address, hours, socials · imagery: client photos · signature: Шкала шарів — три смуги точно 380 : 520 : 600
+ * axes: light/geometric-sans/warm · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: E (imagery is client renders), every image is captioned and real built photos carry the trust block */
+/* Hallmark · waive 23 · [1280px] accent ~11.7% of the fold · the gold «Повний» bar is one third of the signature scale (concept §4: бетон, графіт, золото бренду) and the call button is gold by the approved concept */
+/* Hallmark · waive 59 · [1440px] smallest section gap 104px · the approved concept fixes the section rhythm at 104 px (concept «Сетка»: 8·16·24·40·64·104) */
+/* Hallmark · answer F4 · gold = the one primary action (call/Telegram); graphite .btn--dark appears once in #business on concrete, .pj__btn is an index row state, not a button recipe */
+/* Hallmark · answer F20 · row-act holds a call button + text links of different widths; wrapping is content-driven, not a grid */
+/* Client design tokens — only from design/concept.md (veon-concept: colors, fonts). */
+:root {
+  /* Colour roles */
+  --color-bg: #DADCD7;               /* бетон */
+  --color-text: #17191B;             /* графіт: текст і плити */
+  --color-accent: #D0B48F;           /* золото бренду: заливка дії, шар «фасад» */
+  --color-layer-box: #B9BCB6;        /* шар «коробка» */
+  --color-text-muted: #565A5E;       /* приглушений текст на бетоні */
+  --color-text-muted-dark: #9A9EA1;  /* приглушений текст на графіті */
+  --color-surface-dark: var(--color-text);
+  --color-on-dark: var(--color-bg);
+  --color-accent-ink: var(--color-text);   /* текст на золоті */
+  --color-accent-strong: color-mix(in oklab, var(--color-accent) 82%, var(--color-text));
+  --color-line: color-mix(in oklab, var(--color-text) 22%, var(--color-bg));
+  --color-line-dark: color-mix(in oklab, var(--color-on-dark) 18%, var(--color-text));
+  --color-surface-dark-raised: color-mix(in oklab, var(--color-on-dark) 7%, var(--color-text));
+
+  /* Type */
+  --font-display: "Geologica", "Arial Narrow", system-ui, sans-serif;
+  --font-body: "Golos Text", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fs-14: 0.875rem;
+  --fs-17: 1.0625rem;
+  --fs-22: 1.375rem;
+  --fs-32: clamp(1.625rem, 1.2rem + 1.6vw, 2rem);
+  --fs-48: clamp(2rem, 1.3rem + 2.8vw, 3rem);
+  --fs-76: clamp(2.25rem, 5.2vw, 4.75rem);
+  --fs-price: clamp(2.5rem, 1.6rem + 3.6vw, 5rem);
+  --lh-tight: 1.05;
+  --lh-body: 1.55;
+  --measure: 68ch;
+
+  /* Space (ритм 8) */
+  --s-8: 0.5rem;
+  --s-16: 1rem;
+  --s-24: 1.5rem;
+  --s-40: 2.5rem;
+  --s-64: 4rem;
+  --s-104: 6.5rem;
+  --section-y: var(--s-64);
+  --space: 1.5rem;
+  --gutter: 1.5rem;
+  --container: 1280px;
+
+  /* Shape and size */
+  --radius: 2px;
+  --line: 1px;
+  --tap: 44px;
+  --btn-h: 48px;
+  --bar-h: 56px;
+  --header-h: 56px;
+  --mobile-bar-h: 56px;
+
+  /* Scale proportions 380 : 520 : 600 */
+  --layer-1: 0.6333;
+  --layer-2: 0.8667;
+  --layer-3: 1;
+
+  /* Motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 600ms;
+  --dur-fast: 200ms;
+  --dur-mid: 450ms;
+}
+@media (min-width: 1024px) {
+  :root {
+    --space: 3rem;
+    --section-y: var(--s-104);
+    --header-h: 72px;
+  }
+}
